@@ -41,6 +41,3 @@ World Bank, World Development Indicators (https://data.worldbank.org/indicator),
 
 ## Dashboard
 Tableau Public: https://public.tableau.com/app/profile/luis.jay.galvez/viz/SDG3_Dashboard/PublicView
-
-## AI use
-Scripts and analysis were developed with help from Claude (Anthropic) and reviewed by the authors.
