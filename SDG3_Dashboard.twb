@@ -1,0 +1,814 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook original-version='18.1' source-build='2026.2.0' source-platform='mac' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <datasources>
+    <datasource caption="WDI SDG3 (long)" inline='true' name='federated.long' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="WDI SDG3 (long)" name='hyper.long'>
+            <connection authentication='auth-none' author-locale='en_US' class='hyper' dbname="/Users/luisjaygalvez/Downloads/Abejero-Galvez_SDG3_Repository/data/tableau_extracts/long.hyper" default-settings='yes' port='' sslmode='' username='tableau_internal_user' />
+          </named-connection>
+        </named-connections>
+        <relation connection='hyper.long' name='Extract' table='[Extract].[Extract]' type='table' />
+      </connection>
+      <column datatype='string' name="[Country]" role='dimension' type='nominal' />
+      <column datatype='string' name="[Country Code]" role='dimension' type='nominal' />
+      <column datatype='string' name="[Income Group]" role='dimension' type='nominal' />
+      <column datatype='string' name="[Indicator]" role='dimension' type='nominal' />
+      <column datatype='string' name="[Indicator Name]" role='dimension' type='nominal' />
+      <column datatype='string' name="[Indicator Code]" role='dimension' type='nominal' />
+      <column datatype='integer' name="[Year]" role='dimension' type='ordinal' />
+      <column caption="Value" datatype='real' name="[Value]" role='measure' type='quantitative' />
+      <column datatype='string' name="[UHC Period]" role='dimension' type='nominal' />
+      <column datatype='real' name="[SDG Target]" role='measure' type='quantitative' />
+      <column datatype='real' name="[Gap to SDG Target]" role='measure' type='quantitative' />
+      <column datatype='real' name="[Change Since First Year (%)]" role='measure' type='quantitative' />
+      <column datatype='real' name="[Color Index]" role='measure' type='quantitative' />
+    </datasource>
+    <datasource caption="WDI SDG3 complete 2000-2023" inline='true' name='federated.wide' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="WDI SDG3 complete 2000-2023" name='hyper.wide'>
+            <connection authentication='auth-none' author-locale='en_US' class='hyper' dbname="/Users/luisjaygalvez/Downloads/Abejero-Galvez_SDG3_Repository/data/tableau_extracts/wide.hyper" default-settings='yes' port='' sslmode='' username='tableau_internal_user' />
+          </named-connection>
+        </named-connections>
+        <relation connection='hyper.wide' name='Extract' table='[Extract].[Extract]' type='table' />
+      </connection>
+      <column datatype='string' name="[Country]" role='dimension' type='nominal' />
+      <column datatype='integer' name="[Year]" role='dimension' type='ordinal' />
+      <column caption="Health spending (% of GDP)" datatype='real' name="[Health_Expenditure_PctGDP]" role='measure' type='quantitative' />
+      <column datatype='real' name="[Measles_Immunization_Pct]" role='measure' type='quantitative' />
+      <column datatype='real' name="[TB_Incidence_per100k]" role='measure' type='quantitative' />
+      <column datatype='real' name="[Life_Expectancy_Years]" role='measure' type='quantitative' />
+      <column datatype='real' name="[Maternal_Mortality_per100k]" role='measure' type='quantitative' />
+      <column datatype='real' name="[Infant_Mortality_per1000]" role='measure' type='quantitative' />
+      <column caption="Under-5 deaths per 1,000 live births" datatype='real' name="[Under5_Mortality_per1000]" role='measure' type='quantitative' />
+      <column datatype='real' name="[Color Index]" role='measure' type='quantitative' />
+    </datasource>
+    <datasource caption="Under-5 ARR" inline='true' name='federated.arr' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="Under-5 ARR" name='hyper.arr'>
+            <connection authentication='auth-none' author-locale='en_US' class='hyper' dbname="/Users/luisjaygalvez/Downloads/Abejero-Galvez_SDG3_Repository/data/tableau_extracts/arr.hyper" default-settings='yes' port='' sslmode='' username='tableau_internal_user' />
+          </named-connection>
+        </named-connections>
+        <relation connection='hyper.arr' name='Extract' table='[Extract].[Extract]' type='table' />
+      </connection>
+      <column datatype='string' name="[Country]" role='dimension' type='nominal' />
+      <column datatype='string' name="[Period]" role='dimension' type='nominal' />
+      <column datatype='real' name="[Start]" role='measure' type='quantitative' />
+      <column datatype='real' name="[End]" role='measure' type='quantitative' />
+      <column caption="Annual rate of reduction (%)" datatype='real' name="[ARR (%)]" role='measure' type='quantitative' />
+      <column datatype='integer' name="[Period Index]" role='dimension' type='ordinal' />
+    </datasource>
+    <datasource caption="Out-of-pocket 2023" inline='true' name='federated.oop' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="Out-of-pocket 2023" name='hyper.oop'>
+            <connection authentication='auth-none' author-locale='en_US' class='hyper' dbname="/Users/luisjaygalvez/Downloads/Abejero-Galvez_SDG3_Repository/data/tableau_extracts/oop.hyper" default-settings='yes' port='' sslmode='' username='tableau_internal_user' />
+          </named-connection>
+        </named-connections>
+        <relation connection='hyper.oop' name='Extract' table='[Extract].[Extract]' type='table' />
+      </connection>
+      <column datatype='string' name="[Country]" role='dimension' type='nominal' />
+      <column caption="Out-of-pocket share of health spending (%)" datatype='real' name="[Out-of-pocket share (%)]" role='measure' type='quantitative' />
+      <column datatype='string' name="[Indicator Code]" role='dimension' type='nominal' />
+      <column datatype='string' name="[Group]" role='dimension' type='nominal' />
+      <column datatype='real' name="[Color Index]" role='measure' type='quantitative' />
+    </datasource>
+    <datasource caption="Correlations 2000-2023" inline='true' name='federated.corr' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="Correlations 2000-2023" name='hyper.corr'>
+            <connection authentication='auth-none' author-locale='en_US' class='hyper' dbname="/Users/luisjaygalvez/Downloads/Abejero-Galvez_SDG3_Repository/data/tableau_extracts/corr.hyper" default-settings='yes' port='' sslmode='' username='tableau_internal_user' />
+          </named-connection>
+        </named-connections>
+        <relation connection='hyper.corr' name='Extract' table='[Extract].[Extract]' type='table' />
+      </connection>
+      <column datatype='string' name="[Row Indicator]" role='dimension' type='nominal' />
+      <column datatype='string' name="[Column Indicator]" role='dimension' type='nominal' />
+      <column datatype='integer' name="[Row Order]" role='dimension' type='ordinal' />
+      <column datatype='integer' name="[Column Order]" role='dimension' type='ordinal' />
+      <column datatype='real' name="[r]" role='measure' type='quantitative' />
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Fig 5 Under-5 Trend">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='12'>Under-5 mortality: the Philippines stalls after 2013 (SDG 3.2 target = 25)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="WDI SDG3 (long)" name='federated.long' />
+          </datasources>
+          <datasource-dependencies datasource='federated.long'>
+            <column datatype='string' name="[Indicator Name]" role='dimension' type='nominal' />
+            <column datatype='integer' name="[Year]" role='dimension' type='ordinal' />
+            <column datatype='real' name="[Value]" role='measure' type='quantitative' />
+            <column datatype='string' name="[Country]" role='dimension' type='nominal' />
+            <column datatype='real' name="[Color Index]" role='measure' type='quantitative' />
+            <column datatype='string' name="[Indicator Code]" role='dimension' type='nominal' />
+            <column-instance column="[Indicator Name]" derivation='None' name="[none:Indicator Name:nk]" pivot='key' type='nominal' />
+            <column-instance column="[Year]" derivation='None' name="[none:Year:qk]" pivot='key' type='quantitative' />
+            <column-instance column="[Value]" derivation='Sum' name="[sum:Value:qk]" pivot='key' type='quantitative' />
+            <column-instance column="[Country]" derivation='None' name="[none:Country:nk]" pivot='key' type='nominal' />
+            <column-instance column="[Color Index]" derivation='Avg' name="[avg:Color Index:qk]" pivot='key' type='quantitative' />
+            <column-instance column="[Indicator Code]" derivation='Attribute' name="[attr:Indicator Code:nk]" pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.long].[none:Indicator Name:nk]'>
+            <groupfilter function='member' level='[none:Indicator Name:nk]' member='"Mortality rate, under-5 (per 1,000 live births)"' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.long].[none:Indicator Name:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='mark'>
+          <encoding attr='color' center='0.5' symmetric='false' field='[federated.long].[avg:Color Index:qk]' type='custom-interpolated'>
+            <color-palette custom='true' name='' type='ordered-diverging'><color>#454545</color><color>#c8c8c8</color><color>#f47230</color></color-palette>
+          </encoding>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Line' />
+            <encodings>
+              <color column='[federated.long].[avg:Color Index:qk]' />
+              <lod column='[federated.long].[none:Country:nk]' />
+              <text column='[federated.long].[none:Country:nk]' />
+              <tooltip column='[federated.long].[attr:Indicator Code:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-mode' value='line-ends' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.long].[sum:Value:qk]</rows>
+        <cols>[federated.long].[none:Year:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Fig 6 Indicator Explorer">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='12'>Explore any indicator (default: TB incidence per 100,000)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="WDI SDG3 (long)" name='federated.long' />
+          </datasources>
+          <datasource-dependencies datasource='federated.long'>
+            <column datatype='string' name="[Indicator Name]" role='dimension' type='nominal' />
+            <column datatype='string' name="[Country]" role='dimension' type='nominal' />
+            <column datatype='integer' name="[Year]" role='dimension' type='ordinal' />
+            <column datatype='real' name="[Value]" role='measure' type='quantitative' />
+            <column datatype='real' name="[Color Index]" role='measure' type='quantitative' />
+            <column datatype='string' name="[Indicator Code]" role='dimension' type='nominal' />
+            <column-instance column="[Indicator Name]" derivation='None' name="[none:Indicator Name:nk]" pivot='key' type='nominal' />
+            <column-instance column="[Country]" derivation='None' name="[none:Country:nk]" pivot='key' type='nominal' />
+            <column-instance column="[Year]" derivation='None' name="[none:Year:qk]" pivot='key' type='quantitative' />
+            <column-instance column="[Value]" derivation='Sum' name="[sum:Value:qk]" pivot='key' type='quantitative' />
+            <column-instance column="[Color Index]" derivation='Avg' name="[avg:Color Index:qk]" pivot='key' type='quantitative' />
+            <column-instance column="[Indicator Code]" derivation='Attribute' name="[attr:Indicator Code:nk]" pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.long].[none:Indicator Name:nk]'>
+            <groupfilter function='member' level='[none:Indicator Name:nk]' member='"Incidence of tuberculosis (per 100,000 people)"' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.long].[none:Country:nk]'>
+            <groupfilter function='level-members' level='[none:Country:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='quantitative' column='[federated.long].[none:Year:qk]' included-values='in-range'>
+            <min>1976</min>
+            <max>2024</max>
+          </filter>
+          <slices>
+            <column>[federated.long].[none:Indicator Name:nk]</column>
+            <column>[federated.long].[none:Country:nk]</column>
+            <column>[federated.long].[none:Year:qk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='mark'>
+          <encoding attr='color' center='0.5' symmetric='false' field='[federated.long].[avg:Color Index:qk]' type='custom-interpolated'>
+            <color-palette custom='true' name='' type='ordered-diverging'><color>#454545</color><color>#c8c8c8</color><color>#f47230</color></color-palette>
+          </encoding>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Line' />
+            <encodings>
+              <color column='[federated.long].[avg:Color Index:qk]' />
+              <lod column='[federated.long].[none:Country:nk]' />
+              <text column='[federated.long].[none:Country:nk]' />
+              <tooltip column='[federated.long].[attr:Indicator Code:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-mode' value='line-ends' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.long].[sum:Value:qk]</rows>
+        <cols>[federated.long].[none:Year:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Fig 7 Spending vs Under-5">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='12'>Higher spending, but not lower child mortality (2000-2023, r = -0.32)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="WDI SDG3 complete 2000-2023" name='federated.wide' />
+          </datasources>
+          <datasource-dependencies datasource='federated.wide'>
+            <column datatype='real' name="[Health_Expenditure_PctGDP]" role='measure' type='quantitative' />
+            <column datatype='real' name="[Under5_Mortality_per1000]" role='measure' type='quantitative' />
+            <column datatype='string' name="[Country]" role='dimension' type='nominal' />
+            <column datatype='real' name="[Color Index]" role='measure' type='quantitative' />
+            <column datatype='integer' name="[Year]" role='dimension' type='ordinal' />
+            <column-instance column="[Health_Expenditure_PctGDP]" derivation='Sum' name="[sum:Health_Expenditure_PctGDP:qk]" pivot='key' type='quantitative' />
+            <column-instance column="[Under5_Mortality_per1000]" derivation='Sum' name="[sum:Under5_Mortality_per1000:qk]" pivot='key' type='quantitative' />
+            <column-instance column="[Country]" derivation='None' name="[none:Country:nk]" pivot='key' type='nominal' />
+            <column-instance column="[Color Index]" derivation='Avg' name="[avg:Color Index:qk]" pivot='key' type='quantitative' />
+            <column-instance column="[Year]" derivation='None' name="[none:Year:ok]" pivot='key' type='ordinal' />
+          </datasource-dependencies>
+
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='mark'>
+          <encoding attr='color' center='0.5' symmetric='false' field='[federated.wide].[avg:Color Index:qk]' type='custom-interpolated'>
+            <color-palette custom='true' name='' type='ordered-diverging'><color>#454545</color><color>#c8c8c8</color><color>#f47230</color></color-palette>
+          </encoding>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Shape' />
+            <encodings>
+              <color column='[federated.wide].[avg:Color Index:qk]' />
+              <shape column='[federated.wide].[none:Country:nk]' />
+              <lod column='[federated.wide].[none:Year:ok]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.wide].[sum:Under5_Mortality_per1000:qk]</rows>
+        <cols>[federated.wide].[sum:Health_Expenditure_PctGDP:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Fig 9 Rate of Reduction">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='12'>Annual rate of reduction in under-5 mortality: the Philippines slows to 0.55%</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Under-5 ARR" name='federated.arr' />
+          </datasources>
+          <datasource-dependencies datasource='federated.arr'>
+            <column datatype='string' name="[Period]" role='dimension' type='nominal' />
+            <column datatype='string' name="[Country]" role='dimension' type='nominal' />
+            <column datatype='real' name="[ARR (%)]" role='measure' type='quantitative' />
+            <column datatype='integer' name="[Period Index]" role='dimension' type='ordinal' />
+            <column-instance column="[Period]" derivation='None' name="[none:Period:nk]" pivot='key' type='nominal' />
+            <column-instance column="[Country]" derivation='None' name="[none:Country:nk]" pivot='key' type='nominal' />
+            <column-instance column="[ARR (%)]" derivation='Sum' name="[sum:ARR (%):qk]" pivot='key' type='quantitative' />
+            <column-instance column="[Period Index]" derivation='Avg' name="[avg:Period Index:qk]" pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.arr].[none:Period:nk]'>
+            <groupfilter function='union' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+              <groupfilter function='member' level='[none:Period:nk]' member='"1976-2000"' />
+              <groupfilter function='member' level='[none:Period:nk]' member='"2000-2014"' />
+              <groupfilter function='member' level='[none:Period:nk]' member='"2014-2024"' />
+            </groupfilter>
+          </filter>
+          <sort class='manual' column='[federated.arr].[none:Country:nk]' direction='ASC'>
+            <dictionary>
+              <bucket>"Philippines"</bucket>
+              <bucket>"Indonesia"</bucket>
+              <bucket>"Thailand"</bucket>
+              <bucket>"Malaysia"</bucket>
+            </dictionary>
+          </sort>
+          <slices>
+            <column>[federated.arr].[none:Period:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='mark'>
+          <encoding attr='color' center='2' symmetric='false' field='[federated.arr].[avg:Period Index:qk]' type='custom-interpolated'>
+            <color-palette custom='true' name='' type='ordered-diverging'><color>#c6dbef</color><color>#6baed6</color><color>#08519c</color></color-palette>
+          </encoding>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.arr].[avg:Period Index:qk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.arr].[sum:ARR (%):qk]</rows>
+        <cols>([federated.arr].[none:Country:nk] / [federated.arr].[none:Period:nk])</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Fig 10 Correlations">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='12'>Correlations, 2000-2023 (blue = negative, red = positive)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Correlations 2000-2023" name='federated.corr' />
+          </datasources>
+          <datasource-dependencies datasource='federated.corr'>
+            <column datatype='string' name="[Row Indicator]" role='dimension' type='nominal' />
+            <column datatype='string' name="[Column Indicator]" role='dimension' type='nominal' />
+            <column datatype='real' name="[r]" role='measure' type='quantitative' />
+            <column-instance column="[Row Indicator]" derivation='None' name="[none:Row Indicator:nk]" pivot='key' type='nominal' />
+            <column-instance column="[Column Indicator]" derivation='None' name="[none:Column Indicator:nk]" pivot='key' type='nominal' />
+            <column-instance column="[r]" derivation='Sum' name="[sum:r:qk]" pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <sort class='manual' column='[federated.corr].[none:Row Indicator:nk]' direction='ASC'>
+            <dictionary>
+              <bucket>"Under-5 mort."</bucket>
+              <bucket>"Infant mort."</bucket>
+              <bucket>"Maternal mort."</bucket>
+              <bucket>"TB incidence"</bucket>
+              <bucket>"Life expectancy"</bucket>
+              <bucket>"Measles immun."</bucket>
+              <bucket>"Health spending"</bucket>
+            </dictionary>
+          </sort>
+          <sort class='manual' column='[federated.corr].[none:Column Indicator:nk]' direction='ASC'>
+            <dictionary>
+              <bucket>"Under-5 mort."</bucket>
+              <bucket>"Infant mort."</bucket>
+              <bucket>"Maternal mort."</bucket>
+              <bucket>"TB incidence"</bucket>
+              <bucket>"Life expectancy"</bucket>
+              <bucket>"Measles immun."</bucket>
+              <bucket>"Health spending"</bucket>
+            </dictionary>
+          </sort>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='mark'>
+          <encoding attr='color' field='[federated.corr].[sum:r:qk]' type='custom-interpolated'>
+            <color-palette custom='true' name='' type='ordered-diverging'><color>#2166ac</color><color>#f7f7f7</color><color>#b2182b</color></color-palette>
+          </encoding>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Square' />
+            <encodings>
+              <color column='[federated.corr].[sum:r:qk]' />
+              <text column='[federated.corr].[sum:r:qk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.corr].[none:Row Indicator:nk]</rows>
+        <cols>[federated.corr].[none:Column Indicator:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Public Under-5 Trend">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='12'>Fewer children are dying, but the Philippines (orange) is now last of the four</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="WDI SDG3 (long)" name='federated.long' />
+          </datasources>
+          <datasource-dependencies datasource='federated.long'>
+            <column datatype='string' name="[Indicator Name]" role='dimension' type='nominal' />
+            <column datatype='integer' name="[Year]" role='dimension' type='ordinal' />
+            <column datatype='real' name="[Value]" role='measure' type='quantitative' />
+            <column datatype='string' name="[Country]" role='dimension' type='nominal' />
+            <column datatype='real' name="[Color Index]" role='measure' type='quantitative' />
+            <column datatype='string' name="[Indicator Code]" role='dimension' type='nominal' />
+            <column-instance column="[Indicator Name]" derivation='None' name="[none:Indicator Name:nk]" pivot='key' type='nominal' />
+            <column-instance column="[Year]" derivation='None' name="[none:Year:qk]" pivot='key' type='quantitative' />
+            <column-instance column="[Value]" derivation='Sum' name="[sum:Value:qk]" pivot='key' type='quantitative' />
+            <column-instance column="[Country]" derivation='None' name="[none:Country:nk]" pivot='key' type='nominal' />
+            <column-instance column="[Color Index]" derivation='Avg' name="[avg:Color Index:qk]" pivot='key' type='quantitative' />
+            <column-instance column="[Indicator Code]" derivation='Attribute' name="[attr:Indicator Code:nk]" pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.long].[none:Indicator Name:nk]'>
+            <groupfilter function='member' level='[none:Indicator Name:nk]' member='"Mortality rate, under-5 (per 1,000 live births)"' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.long].[none:Indicator Name:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='mark'>
+          <encoding attr='color' center='0.5' symmetric='false' field='[federated.long].[avg:Color Index:qk]' type='custom-interpolated'>
+            <color-palette custom='true' name='' type='ordered-diverging'><color>#454545</color><color>#c8c8c8</color><color>#f47230</color></color-palette>
+          </encoding>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Line' />
+            <encodings>
+              <color column='[federated.long].[avg:Color Index:qk]' />
+              <lod column='[federated.long].[none:Country:nk]' />
+              <text column='[federated.long].[none:Country:nk]' />
+              <tooltip column='[federated.long].[attr:Indicator Code:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-mode' value='line-ends' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.long].[sum:Value:qk]</rows>
+        <cols>[federated.long].[none:Year:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Fig 8 Out-of-Pocket">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='12'>Who pays? Families pay 44% of health costs in the Philippines</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Out-of-pocket 2023" name='federated.oop' />
+          </datasources>
+          <datasource-dependencies datasource='federated.oop'>
+            <column datatype='string' name="[Country]" role='dimension' type='nominal' />
+            <column datatype='real' name="[Out-of-pocket share (%)]" role='measure' type='quantitative' />
+            <column datatype='real' name="[Color Index]" role='measure' type='quantitative' />
+            <column-instance column="[Country]" derivation='None' name="[none:Country:nk]" pivot='key' type='nominal' />
+            <column-instance column="[Out-of-pocket share (%)]" derivation='Sum' name="[sum:Out-of-pocket share (%):qk]" pivot='key' type='quantitative' />
+            <column-instance column="[Color Index]" derivation='Avg' name="[avg:Color Index:qk]" pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <sort class='manual' column='[federated.oop].[none:Country:nk]' direction='ASC'>
+            <dictionary>
+              <bucket>"Philippines"</bucket>
+              <bucket>"Malaysia"</bucket>
+              <bucket>"Indonesia"</bucket>
+              <bucket>"World"</bucket>
+              <bucket>"Thailand"</bucket>
+            </dictionary>
+          </sort>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='mark'>
+          <encoding attr='color' center='0.5' symmetric='false' field='[federated.oop].[avg:Color Index:qk]' type='custom-interpolated'>
+            <color-palette custom='true' name='' type='ordered-diverging'><color>#454545</color><color>#c8c8c8</color><color>#f47230</color></color-palette>
+          </encoding>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.oop].[avg:Color Index:qk]' />
+              <text column='[federated.oop].[sum:Out-of-pocket share (%):qk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.oop].[none:Country:nk]</rows>
+        <cols>[federated.oop].[sum:Out-of-pocket share (%):qk]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="Policy View">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='16'>SDG 3 Policy View: Philippines vs Indonesia, Thailand and Malaysia</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <style />
+      <size maxheight='1050' maxwidth='1400' minheight='1050' minwidth='1400' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='5000' id='2' type-v2='title' w='100000' x='0' y='0' />
+          <zone h='12000' id='20' type-v2='text' w='20000' x='0' y='5000'>
+            <formatted-text>
+            <run bold='true' fontsize='10'>Under-5 mortality vs SDG 3.2</run>
+            <run>Æ&#10;</run>
+            <run bold='true' fontcolor='#f47230' fontsize='18'>+1.5 above target</run>
+            <run>Æ&#10;</run>
+            <run fontcolor='#666666' fontsize='9'>26.5 vs 25 per 1,000 (2024)</run>
+            </formatted-text>
+          </zone>
+          <zone h='12000' id='21' type-v2='text' w='20000' x='20000' y='5000'>
+            <formatted-text>
+            <run bold='true' fontsize='10'>Maternal mortality vs SDG 3.1</run>
+            <run>Æ&#10;</run>
+            <run bold='true' fontcolor='#f47230' fontsize='18'>+14 above target</run>
+            <run>Æ&#10;</run>
+            <run fontcolor='#666666' fontsize='9'>84 vs 70 per 100,000 (2023)</run>
+            </formatted-text>
+          </zone>
+          <zone h='12000' id='22' type-v2='text' w='20000' x='40000' y='5000'>
+            <formatted-text>
+            <run bold='true' fontsize='10'>Under-5 rate of reduction</run>
+            <run>Æ&#10;</run>
+            <run bold='true' fontcolor='#f47230' fontsize='18'>0.55% per year</run>
+            <run>Æ&#10;</run>
+            <run fontcolor='#666666' fontsize='9'>2014-2024; needs ~1.0% to reach 25 by 2030</run>
+            </formatted-text>
+          </zone>
+          <zone h='12000' id='23' type-v2='text' w='20000' x='60000' y='5000'>
+            <formatted-text>
+            <run bold='true' fontsize='10'>TB incidence</run>
+            <run>Æ&#10;</run>
+            <run bold='true' fontcolor='#f47230' fontsize='18'>625 per 100,000</run>
+            <run>Æ&#10;</run>
+            <run fontcolor='#666666' fontsize='9'>2024; 6.5x Malaysia</run>
+            </formatted-text>
+          </zone>
+          <zone h='12000' id='24' type-v2='text' w='20000' x='80000' y='5000'>
+            <formatted-text>
+            <run bold='true' fontsize='10'>Out-of-pocket share of health spending</run>
+            <run>Æ&#10;</run>
+            <run bold='true' fontcolor='#f47230' fontsize='18'>44.4%</run>
+            <run>Æ&#10;</run>
+            <run fontcolor='#666666' fontsize='9'>2023; world average 17.3%</run>
+            </formatted-text>
+          </zone>
+          <zone h='28000' id='4' name="Fig 5 Under-5 Trend" w='39000' x='0' y='17000' />
+          <zone h='28000' id='5' name="Fig 6 Indicator Explorer" w='39000' x='39000' y='17000' />
+          <zone h='28000' id='6' name="Fig 7 Spending vs Under-5" w='39000' x='0' y='45000' />
+          <zone h='28000' id='7' name="Fig 9 Rate of Reduction" w='39000' x='39000' y='45000' />
+          <zone h='27000' id='8' name="Fig 10 Correlations" w='78000' x='0' y='73000' />
+          <zone h='22000' id='9' mode='radiolist' name='Fig 6 Indicator Explorer' param='[federated.long].[none:Indicator Name:nk]' type-v2='filter' w='22000' x='78000' y='17000' />
+          <zone h='14000' id='10' mode='checklist' name='Fig 6 Indicator Explorer' param='[federated.long].[none:Country:nk]' type-v2='filter' w='22000' x='78000' y='39000' />
+          <zone h='12000' id='11' name='Fig 6 Indicator Explorer' param='[federated.long].[none:Year:qk]' type-v2='filter' w='22000' x='78000' y='53000' />
+          <zone h='11000' id='12' type-v2='text' w='22000' x='78000' y='65000'>
+            <formatted-text>
+            <run bold='true' fontsize='10'>How to read the colors</run>
+            <run>Æ&#10;</run>
+            <run fontsize='9'>Orange = Philippines. Gray = Indonesia, Thailand, Malaysia (names at the end of each line; hover for values).</run>
+            </formatted-text>
+          </zone>
+          <zone h='24000' id='13' type-v2='text' w='22000' x='78000' y='76000'>
+            <formatted-text>
+            <run bold='true' fontsize='13'>Call to action</run>
+            <run>Æ&#10;</run>
+            <run fontsize='10'>Prioritize TB control and financial protection: expand TB case finding, cut out-of-pocket costs through PhilHealth, and track the under-5 rate of reduction as a headline KPI.</run>
+            <run>Æ&#10;</run>
+            <run fontcolor='#666666' fontsize='9'>Source: World Bank WDI. Hover over a line for the WDI indicator code. Modeled estimates may be revised.</run>
+            </formatted-text>
+          </zone>
+        </zone>
+      </zones>
+    </dashboard>
+    <dashboard name="Public View">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='16'>Is health in the Philippines getting better?</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <style />
+      <size maxheight='1500' maxwidth='420' minheight='1500' minwidth='420' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='4500' id='2' type-v2='title' w='100000' x='0' y='0' />
+          <zone h='8500' id='3' type-v2='text' w='100000' x='0' y='4500'>
+            <formatted-text>
+            <run bold='true' fontcolor='#f47230' fontsize='18'>1 in 38</run>
+            <run>Æ&#10;</run>
+            <run fontsize='11'>Filipino children dies before age 5. Our neighbors have done better.</run>
+            </formatted-text>
+          </zone>
+          <zone h='8500' id='4' type-v2='text' w='100000' x='0' y='13000'>
+            <formatted-text>
+            <run bold='true' fontcolor='#f47230' fontsize='18'>6.5x</run>
+            <run>Æ&#10;</run>
+            <run fontsize='11'>TB is that much more common here than in Malaysia.</run>
+            </formatted-text>
+          </zone>
+          <zone h='8500' id='5' type-v2='text' w='100000' x='0' y='21500'>
+            <formatted-text>
+            <run bold='true' fontcolor='#f47230' fontsize='18'>44%</run>
+            <run>Æ&#10;</run>
+            <run fontsize='11'>of health costs are paid by families themselves.</run>
+            </formatted-text>
+          </zone>
+          <zone h='30000' id='6' name="Public Under-5 Trend" w='100000' x='0' y='30000' />
+          <zone h='27000' id='7' name="Fig 8 Out-of-Pocket" w='100000' x='0' y='60000' />
+          <zone h='13000' id='8' type-v2='text' w='100000' x='0' y='87000'>
+            <formatted-text>
+            <run bold='true' fontsize='13'>What you can do</run>
+            <run>Æ&#10;</run>
+            <run fontsize='10'>Keep your child's vaccinations complete. Get tested if a cough lasts more than two weeks: TB testing and treatment are free in public health centers. Register with PhilHealth to lower what you pay.</run>
+            <run>Æ&#10;</run>
+            <run fontcolor='#666666' fontsize='9'>Source: World Bank World Development Indicators.</run>
+            </formatted-text>
+          </zone>
+        </zone>
+      </zones>
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' name="Fig 5 Under-5 Trend">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+    </window>
+    <window class='worksheet' name="Fig 6 Indicator Explorer">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+    </window>
+    <window class='worksheet' name="Fig 7 Spending vs Under-5">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+    </window>
+    <window class='worksheet' name="Fig 9 Rate of Reduction">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+    </window>
+    <window class='worksheet' name="Fig 10 Correlations">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+    </window>
+    <window class='worksheet' name="Public Under-5 Trend">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+    </window>
+    <window class='worksheet' name="Fig 8 Out-of-Pocket">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+    </window>
+    <window class='dashboard' maximized='true' name="Policy View">
+      <viewpoints>
+        <viewpoint name="Fig 5 Under-5 Trend">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="Fig 6 Indicator Explorer">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="Fig 7 Spending vs Under-5">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="Fig 9 Rate of Reduction">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="Fig 10 Correlations">
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <device-preview />
+    </window>
+    <window class='dashboard' maximized='true' name="Public View">
+      <viewpoints>
+        <viewpoint name="Public Under-5 Trend">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="Fig 8 Out-of-Pocket">
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <device-preview />
+    </window>
+  </windows>
+</workbook>
